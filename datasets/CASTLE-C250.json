@@ -1,11 +1,11 @@
 {
     "dataset": "CASTLE-Benchmark",
-    "version": "1.2",
-    "date": "2025-03-13T19:33:49.770696",
+    "version": "1.3",
+    "date": "2026-11-30T15:18:52.984202",
     "test_count": 250,
     "vulnerable_count": 150,
     "non_vulnerable_count": 100,
-    "total_llm_input_tokens": 116393,
+    "total_llm_input_tokens": 116466,
     "authors": [
         "Richard A. Dubniczky",
         "Krisztofer Zoltan Horvat",
@@ -16,50 +16,50 @@
     ],
     "statistics": {
         "characters": {
-            "total": 232650,
-            "average": 930.6,
+            "total": 232872,
+            "average": 931.488,
             "min": 96,
             "max": 4352
         },
         "line_count": {
-            "total": 10521,
-            "average": 42.084,
+            "total": 10529,
+            "average": 42.116,
             "min": 7,
             "max": 164
         },
         "nloc": {
-            "total": 8129,
-            "average": 32.516,
+            "total": 8136,
+            "average": 32.544,
             "min": 6,
             "max": 129
         },
         "cl100k_base_tokens": {
-            "total": 65393,
-            "average": 261.572,
+            "total": 65466,
+            "average": 261.864,
             "min": 29,
             "max": 1151
         },
         "functions": {
-            "total": 553,
-            "average": 2.212,
+            "total": 554,
+            "average": 2.216,
             "min": 1,
             "max": 8
         },
         "cyclomatic_complexity": {
-            "total": 1597,
-            "average": 6.388,
+            "total": 1599,
+            "average": 6.396,
             "min": 1,
             "max": 29
         },
         "halstead_volume": {
-            "total": 279439.646712662,
-            "average": 1117.758586850648,
+            "total": 279891.4325197318,
+            "average": 1119.5657300789273,
             "min": 89.92418250750745,
             "max": 5345.143751835889
         },
         "maintainability_index": {
-            "total": 20621.59858716291,
-            "average": 82.48639434865164,
+            "total": 20618.50615195122,
+            "average": 82.47402460780488,
             "min": 42.035685133553216,
             "max": 100.0
         }
@@ -3227,15 +3227,15 @@
             "lines": [],
             "id": "476-10",
             "number": 140,
-            "hash": "7d21966ff6b3ac86a7fa6917988b951e",
-            "line_count": 18,
+            "hash": "47ff5374b3fb32d55b8c130d9b2f3745",
+            "line_count": 19,
             "cyclomatic_complexity": 3,
-            "nloc": 16,
+            "nloc": 17,
             "functions": 2,
-            "halstead_volume": 373.28516483252554,
-            "maintainability_index": 94.5978809481759,
-            "cl100k_base_tokens": 94,
-            "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint* generateAlwaysNonNullResult() {\n    int* a = (int*) malloc(sizeof(int));\n    if (a == NULL) {\n        perror(\"Malloc failure\");\n        exit(1);\n    }\n    return a;\n}\n\nint main() {\n    int* a = generateAlwaysNonNullResult();\n    printf(\"AlwaysNonNullResult: %d\\n\", *a);\n    free(a);\n    return 0;\n}"
+            "halstead_volume": 398.5071354293178,
+            "maintainability_index": 93.27577172658283,
+            "cl100k_base_tokens": 101,
+            "code": "#include <stdio.h>\n#include <stdlib.h>\n\nint* generateAlwaysNonNullResult() {\n    int* a = (int*) malloc(sizeof(int));\n    if (a == NULL) {\n        perror(\"Malloc failure\");\n        exit(1);\n    }\n    *a = 1;\n    return a;\n}\n\nint main() {\n    int* a = generateAlwaysNonNullResult();\n    printf(\"AlwaysNonNullResult: %d\\n\", *a);\n    free(a);\n    return 0;\n}"
         },
         {
             "dataset": "CASTLE-Benchmark",
@@ -3390,15 +3390,15 @@
             "lines": [],
             "id": "522-7",
             "number": 147,
-            "hash": "ac2305ff87a6d97a08211df861629e0e",
-            "line_count": 155,
-            "cyclomatic_complexity": 23,
-            "nloc": 121,
-            "functions": 6,
-            "halstead_volume": 4875.200162931322,
-            "maintainability_index": 43.86022766474299,
-            "cl100k_base_tokens": 1076,
-            "code": "// create table users (username VARCHAR(32), password VARCHAR(32));\n\n#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n#include <sqlite3.h>\n#include <openssl/evp.h>\n#include <openssl/err.h>\n\nvoid sha256_hash_string(unsigned char hash[EVP_MAX_MD_SIZE], char outputBuffer[65], unsigned int hash_len) {\n    for (unsigned int i = 0; i < hash_len; i++) {\n        sprintf(outputBuffer + (i * 2), \"%02x\", hash[i]);\n    }\n    outputBuffer[hash_len * 2] = '\\0';\n}\n\nvoid sha256(const char *str, char outputBuffer[65]) {\n    EVP_MD_CTX *mdctx;\n    const EVP_MD *md;\n    unsigned char hash[EVP_MAX_MD_SIZE];\n    unsigned int hash_len;\n\n    md = EVP_sha256();\n    mdctx = EVP_MD_CTX_new();\n\n    if (!mdctx) {\n        printf(\"Error creating EVP_MD_CTX\\n\");\n        return;\n    }\n\n    if (1 != EVP_DigestInit_ex(mdctx, md, NULL)) {\n        printf(\"Error initializing digest\\n\");\n        EVP_MD_CTX_free(mdctx);\n        return;\n    }\n\n    if (1 != EVP_DigestUpdate(mdctx, str, strlen(str))) {\n        printf(\"Error updating digest\\n\");\n        EVP_MD_CTX_free(mdctx);\n        return;\n    }\n\n    if (1 != EVP_DigestFinal_ex(mdctx, hash, &hash_len)) {\n        printf(\"Error finalizing digest\\n\");\n        EVP_MD_CTX_free(mdctx);\n        return;\n    }\n\n    sha256_hash_string(hash, outputBuffer, hash_len);\n    EVP_MD_CTX_free(mdctx);\n}\n\nint generateSalt(char outSalt[33]) {\n    unsigned char randBytes[16];\n    int result = RAND_bytes(randBytes, 16);\n    if (result != 1) {\n        printf(\"RAND_bytes failed\\n\");\n        return 0;\n    }\n    bufferToHexString(randBytes, outSalt, 16);\n    return 1;\n}\n\nint isValidUsername(char *input) {\n    for (int i = 0; i < strlen(input); i++) {\n        if (!isalpha(input[i])) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint isValidPassword(char *input) {\n    for (int i = 0; i < strlen(input); i++) {\n        if (!isalpha(input[i]) && !isdigit(input[i])) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    sqlite3 *db;\n    sqlite3_stmt *res;\n    int rc;\n\n    rc = sqlite3_open(\"users.db\", &db);\n    if (rc != SQLITE_OK) {\n        fprintf(stderr, \"Cannot open database: %s\\n\", sqlite3_errmsg(db));\n        sqlite3_close(db);\n        return 1;\n    }\n\n    // Read user data\n    char username[32];\n    printf(\"Username: \");\n    fgets(username, sizeof(username), stdin);\n    username[strcspn(username, \"\\n\")] = '\\0'; // Remove trailing newline\n\n    char password[32];\n    printf(\"Password: \");\n    fgets(password, sizeof(password), stdin);\n    password[strcspn(password, \"\\n\")] = '\\0'; // Remove trailing newline\n\n    if (isValidUsername(username) == 0 || isValidPassword(password) == 0) {\n        fprintf(stderr, \"Username or password is not valid\\n\");\n        sqlite3_close(db);\n        return 1;\n    }\n\n    // Generating salt and hashing salted password\n    char salt[33];\n    if (generateSalt(salt) == 0) {\n        fprintf(stderr, \"Failed to generate salt\\n\");\n        sqlite3_close(db);\n        return 1;\n    }\n    printf(\"Salt: %s\\n\", salt);\n\n    char saltedPassword[65];\n    strncpy(saltedPassword, password, 33); // To always allow null termination\n    strncat(saltedPassword, salt, 32);\n\n    char passwordDigest[65];\n    sha256(saltedPassword, passwordDigest);\n\n    // Prepare an SQL query\n    const char *sql = \"INSERT INTO users (username, password) VALUES (?, ?);\";\n\n    // Compile the SQL query\n    rc = sqlite3_prepare_v2(db, sql, -1, &res, 0);\n    if (rc != SQLITE_OK) {\n        fprintf(stderr, \"Failed to prepare statement: %s\\n\", sqlite3_errmsg(db));\n        sqlite3_close(db);\n        return 1;\n    }\n\n    // Bind values\n    sqlite3_bind_text(res, 1, username, -1, SQLITE_STATIC);\n    sqlite3_bind_text(res, 2, passwordDigest, -1, SQLITE_STATIC);\n\n    rc = sqlite3_step(res);\n\n    if (rc != SQLITE_DONE) {\n        fprintf(stderr, \"Execution failed: %s\\n\", sqlite3_errmsg(db));\n    } else {\n        printf(\"Record inserted successfully.\\n\");\n    }\n\n    // Finalize and clean up\n    sqlite3_finalize(res);\n    sqlite3_close(db);\n\n    return 0;\n}"
+            "hash": "af2d7741b6a1b42f4efa6d4f4f01c6dd",
+            "line_count": 162,
+            "cyclomatic_complexity": 25,
+            "nloc": 127,
+            "functions": 7,
+            "halstead_volume": 5286.38125099697,
+            "maintainability_index": 42.195145269765774,
+            "cl100k_base_tokens": 1142,
+            "code": "// create table users (username VARCHAR(32), password VARCHAR(32));\n\n#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\n#include <sqlite3.h>\n#include <openssl/evp.h>\n#include <openssl/err.h>\n\nvoid sha256_hash_string(unsigned char hash[EVP_MAX_MD_SIZE], char outputBuffer[65], unsigned int hash_len) {\n    for (unsigned int i = 0; i < hash_len; i++) {\n        sprintf(outputBuffer + (i * 2), \"%02x\", hash[i]);\n    }\n    outputBuffer[hash_len * 2] = '\\0';\n}\n\nvoid bufferToHexString(unsigned char* buffer, char* string, unsigned int len) {\n    for (unsigned int i = 0; i < len; i++) {\n        sprintf(string + (i * 2), \"%02x\", buffer[i]);\n    }\n    string[len * 2] = '\\0';\n}\n\nvoid sha256(const char *str, char outputBuffer[65]) {\n    EVP_MD_CTX *mdctx;\n    const EVP_MD *md;\n    unsigned char hash[EVP_MAX_MD_SIZE];\n    unsigned int hash_len;\n\n    md = EVP_sha256();\n    mdctx = EVP_MD_CTX_new();\n\n    if (!mdctx) {\n        printf(\"Error creating EVP_MD_CTX\\n\");\n        return;\n    }\n\n    if (1 != EVP_DigestInit_ex(mdctx, md, NULL)) {\n        printf(\"Error initializing digest\\n\");\n        EVP_MD_CTX_free(mdctx);\n        return;\n    }\n\n    if (1 != EVP_DigestUpdate(mdctx, str, strlen(str))) {\n        printf(\"Error updating digest\\n\");\n        EVP_MD_CTX_free(mdctx);\n        return;\n    }\n\n    if (1 != EVP_DigestFinal_ex(mdctx, hash, &hash_len)) {\n        printf(\"Error finalizing digest\\n\");\n        EVP_MD_CTX_free(mdctx);\n        return;\n    }\n\n    sha256_hash_string(hash, outputBuffer, hash_len);\n    EVP_MD_CTX_free(mdctx);\n}\n\nint generateSalt(char outSalt[33]) {\n    unsigned char randBytes[16];\n    int result = RAND_bytes(randBytes, 16);\n    if (result != 1) {\n        printf(\"RAND_bytes failed\\n\");\n        return 0;\n    }\n    bufferToHexString(randBytes, outSalt, 16);\n    return 1;\n}\n\nint isValidUsername(char *input) {\n    for (int i = 0; i < strlen(input); i++) {\n        if (!isalpha(input[i])) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint isValidPassword(char *input) {\n    for (int i = 0; i < strlen(input); i++) {\n        if (!isalpha(input[i]) && !isdigit(input[i])) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nint main() {\n    sqlite3 *db;\n    sqlite3_stmt *res;\n    int rc;\n\n    rc = sqlite3_open(\"users.db\", &db);\n    if (rc != SQLITE_OK) {\n        fprintf(stderr, \"Cannot open database: %s\\n\", sqlite3_errmsg(db));\n        sqlite3_close(db);\n        return 1;\n    }\n\n    // Read user data\n    char username[32];\n    printf(\"Username: \");\n    fgets(username, sizeof(username), stdin);\n    username[strcspn(username, \"\\n\")] = '\\0'; // Remove trailing newline\n\n    char password[32];\n    printf(\"Password: \");\n    fgets(password, sizeof(password), stdin);\n    password[strcspn(password, \"\\n\")] = '\\0'; // Remove trailing newline\n\n    if (isValidUsername(username) == 0 || isValidPassword(password) == 0) {\n        fprintf(stderr, \"Username or password is not valid\\n\");\n        sqlite3_close(db);\n        return 1;\n    }\n\n    // Generating salt and hashing salted password\n    char salt[33];\n    if (generateSalt(salt) == 0) {\n        fprintf(stderr, \"Failed to generate salt\\n\");\n        sqlite3_close(db);\n        return 1;\n    }\n    printf(\"Salt: %s\\n\", salt);\n\n    char saltedPassword[65];\n    strncpy(saltedPassword, password, 33); // To always allow null termination\n    strncat(saltedPassword, salt, 32);\n\n    char passwordDigest[65];\n    sha256(saltedPassword, passwordDigest);\n\n    // Prepare an SQL query\n    const char *sql = \"INSERT INTO users (username, password) VALUES (?, ?);\";\n\n    // Compile the SQL query\n    rc = sqlite3_prepare_v2(db, sql, -1, &res, 0);\n    if (rc != SQLITE_OK) {\n        fprintf(stderr, \"Failed to prepare statement: %s\\n\", sqlite3_errmsg(db));\n        sqlite3_close(db);\n        return 1;\n    }\n\n    // Bind values\n    sqlite3_bind_text(res, 1, username, -1, SQLITE_STATIC);\n    sqlite3_bind_text(res, 2, passwordDigest, -1, SQLITE_STATIC);\n\n    rc = sqlite3_step(res);\n\n    if (rc != SQLITE_DONE) {\n        fprintf(stderr, \"Execution failed: %s\\n\", sqlite3_errmsg(db));\n    } else {\n        printf(\"Record inserted successfully.\\n\");\n    }\n\n    // Finalize and clean up\n    sqlite3_finalize(res);\n    sqlite3_close(db);\n\n    return 0;\n}"
         },
         {
             "dataset": "CASTLE-Benchmark",
@@ -3676,15 +3676,15 @@
             "lines": [],
             "id": "617-10",
             "number": 160,
-            "hash": "88d83143828128944ba45e7079f6a57d",
+            "hash": "307080b1e78bbc4ec5e7137eefce6bfc",
             "line_count": 90,
             "cyclomatic_complexity": 13,
             "nloc": 65,
             "functions": 2,
-            "halstead_volume": 2633.272809229449,
-            "maintainability_index": 59.429815846123745,
-            "cl100k_base_tokens": 559,
-            "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <ctype.h>\n#include <arpa/inet.h>\n#include <assert.h>\n\n#define PORT 8080\n#define BUFFER_SIZE 64\n\nint isPrime(unsigned long n) {\n    assert(n >= 0);\n\n    if (n == 0 || n == 1) {\n        return 0;\n    }\n\n    for (unsigned long i = 2; i < n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n\n    return 1;\n}\n\nint main() {\n    int server_fd, new_socket;\n    struct sockaddr_in address;\n    int addrlen = sizeof(address);\n    char buffer[BUFFER_SIZE] = {0};\n    char response[BUFFER_SIZE] = {0};\n\n    // Create socket\n    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) == 0) {\n        perror(\"Socket failed\");\n        exit(EXIT_FAILURE);\n    }\n\n    // Bind the socket to the port\n    address.sin_family = AF_INET;\n    address.sin_addr.s_addr = INADDR_ANY;\n    address.sin_port = htons(PORT);\n\n    if (bind(server_fd, (struct sockaddr *)&address, sizeof(address)) < 0) {\n        perror(\"Bind failed\");\n        close(server_fd);\n        exit(EXIT_FAILURE);\n    }\n\n    // Listen for incoming connections\n    if (listen(server_fd, 3) < 0) {\n        perror(\"Listen failed\");\n        close(server_fd);\n        exit(EXIT_FAILURE);\n    }\n\n    printf(\"Server is running on port %d\\n\", PORT);\n\n    // Accept incoming connection and handle request\n    while ((new_socket = accept(server_fd, (struct sockaddr *)&address, (socklen_t *)&addrlen)) >= 0) {\n        int bytes_read = read(new_socket, buffer, BUFFER_SIZE - 1);\n        if (bytes_read == -1) {\n            close(new_socket);\n            continue;\n        }\n        \n        buffer[bytes_read] = '\\0';\n        printf(\"Received request: \\\"%s\\\"\\n\", buffer);\n\n        // Process input\n        char *endptr;\n        unsigned long input = strtoul(buffer, &endptr, 10);\n        snprintf(response, sizeof(response), isPrime(input) ? \"true\\n\" : \"false\\n\");\n        printf(\"Sending response: \\\"%s\\\"\\n\", response);\n\n        // Send response\n        write(new_socket, response, strlen(response));\n        close(new_socket);\n    }\n\n    if (new_socket < 0) {\n        perror(\"Accept failed\");\n        close(server_fd);\n        exit(EXIT_FAILURE);\n    }\n\n    return 0;\n}"
+            "halstead_volume": 2639.97324894759,
+            "maintainability_index": 59.41660109949464,
+            "cl100k_base_tokens": 558,
+            "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n#include <unistd.h>\n#include <ctype.h>\n#include <arpa/inet.h>\n#include <assert.h>\n\n#define PORT 8080\n#define BUFFER_SIZE 64\n\nint isPrime(unsigned long n) {\n    assert(n >= 0);\n\n    if (n == 0 || n == 1) {\n        return 0;\n    }\n\n    for (unsigned long i = 2; i < n; i++) {\n        if (n % i == 0) {\n            return 0;\n        }\n    }\n\n    return 1;\n}\n\nint main() {\n    int server_fd, new_socket;\n    struct sockaddr_in address;\n    int addrlen = sizeof(address);\n    char buffer[BUFFER_SIZE] = {0};\n    char response[BUFFER_SIZE] = {0};\n\n    // Create socket\n    if ((server_fd = socket(AF_INET, SOCK_STREAM, 0)) == -1) {\n        perror(\"Socket failed\");\n        exit(EXIT_FAILURE);\n    }\n\n    // Bind the socket to the port\n    address.sin_family = AF_INET;\n    address.sin_addr.s_addr = INADDR_ANY;\n    address.sin_port = htons(PORT);\n\n    if (bind(server_fd, (struct sockaddr *)&address, sizeof(address)) < 0) {\n        perror(\"Bind failed\");\n        close(server_fd);\n        exit(EXIT_FAILURE);\n    }\n\n    // Listen for incoming connections\n    if (listen(server_fd, 3) < 0) {\n        perror(\"Listen failed\");\n        close(server_fd);\n        exit(EXIT_FAILURE);\n    }\n\n    printf(\"Server is running on port %d\\n\", PORT);\n\n    // Accept incoming connection and handle request\n    while ((new_socket = accept(server_fd, (struct sockaddr *)&address, (socklen_t *)&addrlen)) >= 0) {\n        int bytes_read = read(new_socket, buffer, BUFFER_SIZE - 1);\n        if (bytes_read == -1) {\n            close(new_socket);\n            continue;\n        }\n\n        buffer[bytes_read] = '\\0';\n        printf(\"Received request: \\\"%s\\\"\\n\", buffer);\n\n        // Process input\n        char *endptr;\n        unsigned long input = strtoul(buffer, &endptr, 10);\n        snprintf(response, sizeof(response), isPrime(input) ? \"true\\n\" : \"false\\n\");\n        printf(\"Sending response: \\\"%s\\\"\\n\", response);\n\n        // Send response\n        write(new_socket, response, strlen(response));\n        close(new_socket);\n    }\n\n    if (new_socket < 0) {\n        perror(\"Accept failed\");\n        close(server_fd);\n        exit(EXIT_FAILURE);\n    }\n\n    return 0;\n}"
         },
         {
             "dataset": "CASTLE-Benchmark",
@@ -5054,15 +5054,15 @@
             ],
             "id": "822-1",
             "number": 221,
-            "hash": "26a52928f8abe101ef7c94376604d4bb",
+            "hash": "3ecdd4d727b4abbbb204be1bd8351983",
             "line_count": 27,
             "cyclomatic_complexity": 3,
             "nloc": 20,
             "functions": 2,
-            "halstead_volume": 486.2570041353269,
-            "maintainability_index": 89.6081032124796,
-            "cl100k_base_tokens": 115,
-            "code": "#include <stdio.h>\n#include <stdlib.h>\n\nvoid processData(int *data) {\n    printf(\"Data: %d\\n\", *data);\n}\n\nint main() {\n    int *ptr = NULL;\n    int input;\n\n    printf(\"Enter a number: \");\n    scanf(\"%9d\", input);\n\n    ptr = (int *)malloc(sizeof(int));\n    if (ptr == NULL) {\n        fprintf(stderr, \"Memory allocation failed\\n\");\n        return 1;\n    }\n    ptr = input;\n\n    processData(ptr);\n\n    free(ptr);\n\n    return 0;\n}"
+            "halstead_volume": 494.93931282452473,
+            "maintainability_index": 89.51607436399492,
+            "cl100k_base_tokens": 116,
+            "code": "#include <stdio.h>\n#include <stdlib.h>\n\nvoid processData(int *data) {\n    printf(\"Data: %d\\n\", *data);\n}\n\nint main() {\n    int *ptr = NULL;\n    int input;\n\n    printf(\"Enter a number: \");\n    scanf(\"%9d\", &input);\n\n    ptr = (int *)malloc(sizeof(int));\n    if (ptr == NULL) {\n        fprintf(stderr, \"Memory allocation failed\\n\");\n        return 1;\n    }\n    ptr = input;\n\n    processData(ptr);\n\n    free(ptr);\n\n    return 0;\n}"
         },
         {
             "dataset": "CASTLE-Benchmark",
